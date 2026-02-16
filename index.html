@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Reflejos</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #score {
+            font-size: 24px;
+        }
+
+        #box {
+            width: 80px;
+            height: 80px;
+            background: gold;
+            position: absolute;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        #startBtn {
+            padding: 10px 20px;
+            font-size: 18px;
+            background: gold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎯 Atrapa el Cuadro</h1>
+<p id="score">Puntos: 0</p>
+<button id="startBtn">Iniciar Juego</button>
+<div id="box"></div>
+
+<script>
+    let score = 0;
+    let timeLeft = 15;
+    let gameInterval;
+    let speed = 1000;
+
+    const box = document.getElementById("box");
+    const scoreText = document.getElementById("score");
+    const startBtn = document.getElementById("startBtn");
+
+    box.style.display = "none";
+
+    function moveBox() {
+        const maxX = window.innerWidth - 80;
+        const maxY = window.innerHeight - 80;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        box.style.left = randomX + "px";
+        box.style.top = randomY + "px";
+    }
+
+    function startGame() {
+        score = 0;
+        timeLeft = 15;
+        speed = 1000;
+        scoreText.innerText = "Puntos: 0";
+        box.style.display = "block";
+        startBtn.style.display = "none";
+
+        moveBox();
+
+        gameInterval = setInterval(() => {
+            timeLeft--;
+
+            if (timeLeft <= 0) {
+                clearInterval(gameInterval);
+                box.style.display = "none";
+                startBtn.style.display = "inline-block";
+                alert("⏰ Tiempo terminado! Puntaje final: " + score);
+            }
+        }, 1000);
+    }
+
+    box.addEventListener("click", () => {
+        score++;
+        scoreText.innerText = "Puntos: " + score;
+
+        moveBox();
+
+        if (speed > 300) {
+            speed -= 50;
+        }
+    });
+
+    startBtn.addEventListener("click", startGame);
+</script>
+
+</body>
+</html>
